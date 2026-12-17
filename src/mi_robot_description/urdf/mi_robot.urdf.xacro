@@ -102,5 +102,38 @@
     <!-- alrededor de que eje gira la rueda -->
     <axis xyz="0 1 0"/>
   </joint>
-</robot>
+  
+  <!-- Paso 2.6: rueda loca (caster). Se AGREGA en tu archivo despues de la
+     rueda derecha y antes de que se cierra robot. Valores calculados por ti. -->
+     
+  <!-- (arriba: base_link, rueda izquierda y rueda derecha; no los borres) -->
 
+  <!-- ===== LINK: la esfera de apoyo ===== -->
+  <link name="caster_link">
+    <visual>
+      <geometry>
+        <sphere radius="0.025"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <sphere radius="0.025"/>
+      </geometry>
+    </collision>
+    <inertial>
+      <mass value="0.1"/>
+      <!-- esfera: 2 m r^2 / 5 = 2(0.1)(0.025^2)/5 = 0.000025, igual en los 3 ejes -->
+      <inertia ixx="0.000025" ixy="0" ixz="0"
+               iyy="0.000025" iyz="0"
+               izz="0.000025"/>
+    </inertial>
+  </link>
+
+  <!-- ===== JOINT fixed: soldada a la base, sin axis ===== -->
+  <joint name="caster_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="caster_link"/>
+    <!-- adelante (x+), centrada (y=0), su centro 0.025 sobre el suelo (z=-0.10+0.025) -->
+    <origin xyz="0.12 0 -0.075" rpy="0 0 0"/>
+  </joint>
+</robot>
