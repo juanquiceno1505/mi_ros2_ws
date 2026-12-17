@@ -7,6 +7,21 @@
         <box size="0.30 0.20 0.10"/>
       </geometry>
     </visual>
+        <!-- 2. COLLISION: la forma para detectar choques (aqui, la misma caja) -->
+    <collision>
+      <geometry>
+        <box size="0.30 0.20 0.10"/>
+      </geometry>
+    </collision>
+
+    <!-- 3. INERTIAL: masa e inercia para la fisica de Gazebo -->
+    <inertial>
+      <mass value="2.0"/>
+      <!-- ixx ya esta calculado como ejemplo; reemplaza IYY e IZZ por tus valores -->
+      <inertia ixx="0.00833" ixy="0" ixz="0"
+               iyy="0.016667"     iyz="0"
+               izz="0.02167"/>
+    </inertial>
   </link>
 </robot>
 
